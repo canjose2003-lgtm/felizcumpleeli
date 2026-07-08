@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #ffdae0;
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Fondo de Corazones Flotantes */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            background-color: #ff4d6d;
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            transform: rotate(-45deg);
+            animation: floatUp 8s infinite linear;
+            opacity: 0.8;
+        }
+
+        .floating-heart::before,
+        .floating-heart::after {
+            content: "";
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ff4d6d;
+        }
+
+        .floating-heart::before {
+            top: -20px;
+            left: 0;
+        }
+
+        .floating-heart::after {
+            top: 0;
+            right: -20px;
+        }
+
+        /* Caritas de los Corazones */
+        .floating-heart .face {
+            position: absolute;
+            transform: rotate(45deg);
+            top: 5px;
+            left: 12px;
+            width: 16px;
+            height: 10px;
+            z-index: 10;
+        }
+
+        .floating-heart .face::before { /* Ojos */
+            content: "•  •";
+            font-size: 14px;
+            color: #333;
+            position: absolute;
+            top: -6px;
+            left: -2px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .floating-heart .face::after { /* Sonrisa */
+            content: "◡";
+            font-size: 14px;
+            color: #333;
+            position: absolute;
+            top: 2px;
+            left: 3px;
+            font-weight: bold;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(-45deg) scale(0.6);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(-45deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Contenedor Principal */
+        .main-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Caja de Regalo */
+        .gift-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gift-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .gift-box {
+            width: 150px;
+            height: 150px;
+            position: relative;
+            animation: bounceWobble 1.5s infinite ease-in-out;
+        }
+
+        .gift-lid {
+            width: 160px;
+            height: 40px;
+            background-color: #ff4d6d;
+            border-radius: 4px;
+            position: absolute;
+            top: 0;
+            left: -5px;
+            z-index: 4;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .gift-body {
+            width: 150px;
+            height: 120px;
+            background-color: #ff758f;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+            position: absolute;
+            bottom: 0;
+            z-index: 3;
+        }
+
+        /* Listones del regalo */
+        .gift-lid::after {
+            content: "";
+            position: absolute;
+            left: 70px;
+            width: 20px;
+            height: 40px;
+            background-color: #fff0f3;
+        }
+
+        .gift-body::after {
+            content: "";
+            position: absolute;
+            left: 65px;
+            width: 20px;
+            height: 120px;
+            background-color: #fff0f3;
+        }
+
+        /* Moño */
+        .gift-bow {
+            position: absolute;
+            top: -25px;
+            left: 50px;
+            width: 50px;
+            height: 30px;
+            z-index: 5;
+        }
+        .gift-bow::before, .gift-bow::after {
+            content: "";
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            border: 5px solid #fff0f3;
+            border-radius: 50%;
+        }
+        .gift-bow::before { left: 0; transform: rotate(-20deg); }
+        .gift-bow::after { right: 0; transform: rotate(20deg); }
+
+        .click-text {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #ff4d6d;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 8px 16px;
+            border-radius: 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes bounceWobble {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            20% { transform: translateY(-10px) rotate(-3deg); }
+            40% { transform: translateY(0) rotate(3deg); }
+            60% { transform: translateY(-5px) rotate(-2deg); }
+            80% { transform: translateY(0) rotate(2deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* Hoja de Carta con Rayas */
+        .letter-card {
+            display: none;
+            background: #ffffff;
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            padding: 40px 30px 20px 30px;
+            position: relative;
+            background-image: linear-gradient(#e1e8eb 1px, transparent 1px);
+            background-size: 100% 28px;
+            line-height: 28px;
+            margin-top: 20px;
+            margin-bottom: 40px;
+            animation: unfold 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .letter-content {
+            font-family: 'Georgia', serif;
+            font-size: 16px;
+            color: #444;
+            text-align: justify;
+            padding-top: 14px;
+        }
+
+        .letter-content p {
+            margin-bottom: 28px;
+            text-indent: 20px;
+        }
+
+        /* Sección del Capibara */
+        .capybara-footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-end;
+            margin-top: 20px;
+            position: relative;
+            height: 120px;
+        }
+
+        .capybara-svg {
+            width: 130px;
+            height: 110px;
+        }
+
+        @keyframes unfold {
+            0% { transform: scale(0.3); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Elemento de Audio buscando en las carpetas locales indicadas -->
+    <audio id="bg-music" loop>
+        <source src="music/mañanitas.mp3" type="audio/mpeg">
+        <source src="C:/Users/canjo/Downloads/carta 2/music/mañanitas.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Contenedor para corazones flotantes -->
+    <div class="hearts-container" id="hearts-bg"></div>
+
+    <div class="main-container">
+        <!-- Caja de Regalo Inicial -->
+        <div class="gift-wrapper" id="gift-area" onclick="openGift()">
+            <div class="gift-box">
+                <div class="gift-bow"></div>
+                <div class="gift-lid"></div>
+                <div class="gift-body"></div>
+            </div>
+            <div class="click-text">¡Toca para abrir tu regalo! 🎁</div>
+        </div>
+
+        <!-- Carta Oculta (Aparece al hacer click) -->
+        <div class="letter-card" id="letter-card">
+            <div class="letter-content">
+                <p>Hay vínculos que no se rompen, porque están hechos de algo más profundo que el tiempo o la distancia. El nuestro es uno de ellos. Contigo aprendí que la hermandad es una forma de amor constante y leal.</p>
+                <p>Gracias por ser mi confidente, mi apoyo y mi hogar. Hoy, en tu cumpleaños, deseo que te permitas recibir todo lo bueno que mereces...</p>
+                <p style="text-align: center; font-weight: bold; color: #ff4d6d; text-indent: 0;">Feliz cumpleaños, nunca olvides lo valiosa que eres para mí.❤️🎇✨</p>
+            </div>
+            
+            <!-- Dibujo del Capibara en formato SVG autolimpiado -->
+            <div class="capybara-footer">
+                <svg class="capybara-svg" viewBox="0 0 150 120" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Cuerpo -->
+                    <ellipse cx="75" cy="75" rx="45" ry="35" fill="#a67c52" />
+                    <!-- Cabeza -->
+                    <ellipse cx="110" cy="55" rx="25" ry="22" fill="#a67c52" />
+                    <!-- Hocico -->
+                    <path d="M 115 45 Q 135 55 125 70 Q 110 75 105 70" fill="#946b43" />
+                    <!-- Orejas -->
+                    <ellipse cx="95" cy="38" rx="7" ry="9" fill="#a67c52" transform="rotate(-15 95 38)" />
+                    <ellipse cx="95" cy="38" rx="4" ry="6" fill="#7d5a36" transform="rotate(-15 95 38)" />
+                    <!-- Ojito Feliz -->
+                    <path d="M 116 52 Q 120 48 124 52" stroke="#332211" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                    <!-- Nariz y Sonrisa -->
+                    <circle cx="128" cy="60" r="2.5" fill="#332211" />
+                    <path d="M 124 65 Q 120 70 114 66" stroke="#332211" stroke-width="2" fill="none" stroke-linecap="round" />
+                    <!-- Patitas -->
+                    <ellipse cx="45" cy="102" rx="10" ry="12" fill="#946b43" />
+                    <ellipse cx="85" cy="104" rx="10" ry="12" fill="#946b43" />
+                    <!-- Flor de Corazón sostenida -->
+                    <path d="M 110 85 C 105 75, 95 75, 95 85 C 95 95, 110 105, 110 105 C 110 105, 125 95, 125 85 C 125 75, 115 75, 110 85 Z" fill="#ff4d6d" transform="scale(0.4) translate(160, 110)" />
+                    <!-- Tallo -->
+                    <path d="M 110 95 L 110 110" stroke="#557a46" stroke-width="3" />
+                    <path d="M 110 102 Q 115 100 118 103" stroke="#557a46" stroke-width="2.5" fill="none" />
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Lógica para generar los corazones flotantes con caritas
+        const container = document.getElementById('hearts-bg');
+        const colors = ['#ff4d6d', '#ff758f', '#ff85a1', '#f7aef8', '#ffccd5'];
+        
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            
+            const size = Math.random() * 20 + 20;
+            heart.style.width = `${size}px`;
+            heart.style.height = `${size}px`;
+            
+            // Estilos dinámicos para las partes redondas del corazón
+            const style = document.createElement('style');
+            style.innerHTML = `
+                .heart-custom-${i}::before, .heart-custom-${i}::after {
+                    width: ${size}px !important;
+                    height: ${size}px !important;
+                }
+                .heart-custom-${i}::before { top: -${size/2}px !important; }
+                .heart-custom-${i}::after { right: -${size/2}px !important; }
+            `;
+            document.head.appendChild(style);
+            heart.classList.add(`heart-custom-${i}`);
+
+            heart.style.left = `${Math.random() * 100}vw`;
+            heart.style.animationDelay = `${Math.random() * 8}s`;
+            heart.style.animationDuration = `${Math.random() * 5 + 6}s`;
+            
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            heart.style.backgroundColor = randomColor;
+            
+            // Añadir la carita al corazón
+            const face = document.createElement('div');
+            face.classList.add('face');
+            heart.appendChild(face);
+            
+            container.appendChild(heart);
+        }
+
+        // Función al hacer click en el Regalo
+        function openGift() {
+            // Reproducir música
+            const music = document.getElementById('bg-music');
+            music.play().catch(error => {
+                console.log("El navegador requiere interacción previa para sonar:", error);
+            });
+
+            // Ocultar caja de regalo
+            document.getElementById('gift-area').style.display = 'none';
+            
+            // Mostrar la carta
+            const letter = document.getElementById('letter-card');
+            letter.style.display = 'block';
+            
+            // Activar scroll permitiendo el flujo hacia abajo
+            document.body.style.alignItems = 'flex-start';
+            document.body.style.paddingTop = '40px';
+        }
+    </script>
+</body>
+</html>
